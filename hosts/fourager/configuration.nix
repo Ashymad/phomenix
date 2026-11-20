@@ -30,16 +30,26 @@ in
   time.timeZone = "Europe/Warsaw";
 
   networking = {
-    networkmanager.enable = true;
     hostName = "fourager";
-    defaultGateway = "192.168.1.1";
-    nameservers = [ "192.168.1.3" ];
-    interfaces.enp5s0.ipv4.addresses = [
-      {
-	      address = "192.168.1.4";
-	      prefixLength = 24;
-      }
-    ];
+
+    networkmanager = {
+      enable = true;
+      ensureProfiles.profiles = {
+        ethernet = {
+          connection = {
+            id = "ethernet";
+            type = "ethernet";
+            interface-name = "enp5s0";
+          };
+          ipv4 = {
+            address1 = "192.168.1.4/24";
+            gateway = "192.168.1.1";
+            dns = "192.168.1.3";
+            method = "manual";
+          };
+        };
+      };
+    };
   };
 
   services = {
