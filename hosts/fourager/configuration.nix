@@ -95,6 +95,14 @@ in
     };
   };
 
+  systemd.sleep.settings.Sleep = {
+    AllowHibernation = "no";
+    AllowHybridSleep = "no";
+    AllowSuspend = "no";
+    AllowSuspendThenHibernate = "no";
+  };
+
+
   programs.steam.enable = true;
 
   system.stateVersion = "25.11"; # Did you read the comment?
