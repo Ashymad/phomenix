@@ -10,6 +10,10 @@ in
       "steam"
     ]; 
 
+  environment.systemPackages = with pkgs; [
+    pulseaudio
+  ];
+
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
@@ -56,6 +60,15 @@ in
     pipewire = {
       enable = true;
       pulse.enable = true;
+      extraConfig.pipewire-pulse."92-remote-sink" = {
+        "pulse.cmd" = [
+          {
+            cmd = "load-module";
+            args = "module-tunnel-sink server=tcp:192.168.1.5";
+            flags = [ ];
+          }
+        ];
+      };
     };
 
     openssh = {
@@ -94,14 +107,6 @@ in
       user = "player";
     };
   };
-
-  systemd.sleep.settings.Sleep = {
-    AllowHibernation = "no";
-    AllowHybridSleep = "no";
-    AllowSuspend = "no";
-    AllowSuspendThenHibernate = "no";
-  };
-
 
   programs.steam.enable = true;
 
