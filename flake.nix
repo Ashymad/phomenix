@@ -12,6 +12,14 @@
       inputs.home-manager.follows = "home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    firefox-addons = {
+      url = "github:petrkozorezov/firefox-addons-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    agenix = {
+      url = "github:ryantm/agenix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     ssh-keys = {
       url = "sourcehut:~ashymad/keys";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -20,9 +28,10 @@
       url = "sourcehut:~ashymad/dotfiles";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
   };
 
-  outputs = inputs@{ nixpkgs, chaotic, home-manager, ssh-keys, dotfiles, ... }:
+  outputs = inputs@{ nixpkgs, chaotic, home-manager, firefox-addons, agenix, ssh-keys, dotfiles, ... }:
     let
       inherit (chaotic.vendored) jovian;
     in
@@ -37,7 +46,7 @@
             ./hosts/common.nix
             ./hosts/pi3b/configuration.nix
             home-manager.nixosModules.home-manager
-            ./users/shyman.nix
+            ./users/shyman/base.nix
           ];
         };
         viktor145 = nixpkgs.lib.nixosSystem {
@@ -50,12 +59,12 @@
             ./hosts/common.nix
             ./hosts/viktor145/configuration.nix
             home-manager.nixosModules.home-manager
-            ./users/shyman.nix
+            ./users/shyman/base.nix
           ];
         };
         fourager = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          specialArgs = {
+          specialARGS = {
             inherit inputs;
           };
           modules = [
@@ -65,7 +74,22 @@
             jovian.nixosModules.default
             chaotic.nixosModules.default
             home-manager.nixosModules.home-manager
-            ./users/shyman.nix
+            ./users/shyman/base.nix
+          ];
+        };
+        fari = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = {
+            inherit inputs;
+          };
+          modules = [
+            (import ./overlays/lix.nix)
+            ./hosts/common.nix
+            ./hosts/fari/configuration.nix
+            home-manager.nixosModules.home-manager
+            agenix.nixosModules.default
+            ./users/shyman/base.nix
+            ./users/shyman/graphical.nix
           ];
         };
       };
