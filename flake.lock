@@ -171,11 +171,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794489141,
-        "narHash": "sha256-PH1JXxLHpOauBkaJh5O93blIivY7dZRbvvxSGS7h/zQ=",
+        "lastModified": 1796121846,
+        "narHash": "sha256-JE67RTrDhRUw8aMCnWDrxA49wis3uNbW8pET/GeQjgo=",
         "owner": "~ashymad",
         "repo": "keys",
-        "rev": "66cadf2f1419a23d98721ebc95072e19b8714f2f",
+        "rev": "f01f648b8cb64d361d03cbccd03e0fa1dc892901",
         "type": "sourcehut"
       },
       "original": {
