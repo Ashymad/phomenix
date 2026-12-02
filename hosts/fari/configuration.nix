@@ -8,6 +8,10 @@ in
       ./hardware-configuration.nix
     ];
 
+  nixpkgs.config.allowUnfreePredicate = pkg: builtins.elem (lib.getName pkg) [
+    "hplip"
+  ];
+
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -85,6 +89,9 @@ in
   ];
 
   services.libinput.enable = true;
+
+  services.printing.enable = true;
+  services.printing.drivers = [ pkgs.hplipWithPlugin ];
 
   system.stateVersion = "26.05"; # Did you read the comment?
 }
