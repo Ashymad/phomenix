@@ -78,6 +78,19 @@
             ./users/shyman/graphical.nix
           ];
         };
+        shiny = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
+          specialArgs = {
+            inherit inputs;
+          };
+          modules = [
+            (import ./overlays/lix.nix)
+            ./hosts/common.nix
+            ./hosts/shiny/configuration.nix
+            home-manager.nixosModules.home-manager
+            ./users/shyman/base.nix
+          ];
+        };
         fari = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = {
