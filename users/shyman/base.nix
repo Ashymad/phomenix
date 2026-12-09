@@ -16,7 +16,7 @@ in
 
   users.users.shyman = {
     isNormalUser = true;
-    extraGroups = [ "wheel" "video" ];
+    extraGroups = [ "wheel" "video" "uinput" ];
     openssh.authorizedKeys.keyFiles = [ authorizedKeys.outPath ];
     shell = pkgs.zsh;
   };

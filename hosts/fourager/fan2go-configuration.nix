@@ -80,7 +80,7 @@
           platform = "nct6796";
           rpmChannel = 2;
         };
-        neverStop = false;
+        neverStop = true;
         curve = "case_curve";
       }
     ];
@@ -113,9 +113,8 @@
         linear = {
           sensor = "gpu_edge";
           steps = [
-            { "60" = "15%"; }
-            { "75" = "30%"; }
-            { "90" = "100%"; }
+            { "30" = "10%"; }
+            { "100" = "20%"; }
           ];
         };
       }

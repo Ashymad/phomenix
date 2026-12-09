@@ -64,7 +64,7 @@
         };
         fourager = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
-          specialARGS = {
+          specialArgs = {
             inherit inputs;
           };
           modules = [
@@ -75,6 +75,7 @@
             chaotic.nixosModules.default
             home-manager.nixosModules.home-manager
             ./users/shyman/base.nix
+            ./users/shyman/graphical.nix
           ];
         };
         fari = nixpkgs.lib.nixosSystem {

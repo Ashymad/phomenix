@@ -8,11 +8,8 @@ in
       "steamdeck-hw-theme"
       "steam-jupiter-unwrapped"
       "steam"
+      "hplip"
     ]; 
-
-  environment.systemPackages = with pkgs; [
-    pulseaudio
-  ];
 
   imports =
     [ # Include the results of the hardware scan.
@@ -56,6 +53,44 @@ in
     };
   };
 
+  programs.nm-applet.enable = true;
+
+  programs.sway.enable = true;
+
+  environment.systemPackages = with pkgs; [
+    pulseaudio
+    mako
+    wl-clipboard
+    tofi
+    mlterm
+    j4-dmenu-desktop
+    i3status-rust
+    awww
+    grim
+    slurp
+    wlsunset
+    gcc
+    jq
+    (pass.withExtensions (exts: [ exts.pass-tomb ]))
+  ];
+
+  services.pcscd.enable = true;
+  programs.gnupg.agent = {
+    enable = true;
+    pinentryPackage = pkgs.pinentry-gnome3;
+    enableSSHSupport = true;
+  };
+
+  fonts.packages = with pkgs; [
+    font-awesome
+    dejavu_fonts
+    powerline-symbols
+    tamsyn
+    maple-mono.NF
+  ];
+
+  services.libinput.enable = true;
+
   services = {
     pipewire = {
       enable = true;
@@ -95,20 +130,48 @@ in
 
   users.users.player = {
     isNormalUser = true;
-    extraGroups = [ "uinput" ]; # Enable ‘sudo’ for the user.
+    extraGroups = [ "uinput" "video" ];
   };
+
+  nixpkgs.overlays = lib.mkAfter [
+    (final: prev: {
+      jovianPackages = prev.jovianPackages.overrideScope (
+        _: p: {
+          steam = p.steam.override {
+            extraPkgs = _: [
+              (final.writeShellScriptBin "steamos-session-select" ''
+                  exec ${lib.getExe' final.systemd "systemctl"} --user stop gamescope-session.target
+                '')
+            ];
+          };
+        }
+      );
+    })
+  ];
 
   jovian = {
     hardware.has.amd.gpu = true;
     steam = {
-      desktopSession = "gamescope-wayland";
       enable = true;
-      autoStart = true;
-      user = "player";
     };
   };
 
-  programs.steam.enable = true;
+  services.greetd = {
+    enable = true;
+    settings = {
+      default_session = {
+        command = "${pkgs.tuigreet}/bin/tuigreet --sessions ${config.services.displayManager.sessionData.desktops}/share/wayland-sessions";
+        user = "greeter";
+      };
+      initial_session = {
+        user = "player";
+        command = "start-gamescope-session";
+      };
+    };
+  };
+
+  services.printing.enable = true;
+  services.printing.drivers = [ pkgs.hplipWithPlugin ];
 
   system.stateVersion = "25.11"; # Did you read the comment?
 }
