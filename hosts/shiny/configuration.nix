@@ -33,6 +33,8 @@
   environment.systemPackages = with pkgs; [
     kdePackages.plasma-bigscreen
     jellyfin-desktop
+    moonlight-qt
+    feishin
   ];
 
   services.desktopManager.plasma6.enable = true;
